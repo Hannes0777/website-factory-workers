@@ -1,0 +1,14 @@
+name = "cms-auth-schmalzried-heizung"
+main = "../worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_NAME = "Schmalzried Haustechnik"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60

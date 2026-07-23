@@ -1,0 +1,14 @@
+name = "cms-auth-ebnisee"
+main = "../worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_NAME = "Rader's Waldschänke & Bootsvermietung"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1003"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60

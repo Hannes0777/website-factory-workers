@@ -1,0 +1,14 @@
+name = "cms-auth-albverein-steinenberg"
+main = "../worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_NAME = "SAV OG Steinenberg"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1004"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
