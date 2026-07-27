@@ -1,12 +1,13 @@
 # Kontaktformular-Backend (E-Mail-Versand)
 
-Ein gemeinsamer Worker-Code (`worker.js`), als **vier separate Cloudflare Workers**
+Ein gemeinsamer Worker-Code (`worker.js`), als **fünf separate Cloudflare Workers**
 deployed - einer pro Website, eigener Rate-Limit, eigenes Ziel-Postfach:
 
 - `contact-form-metzgerei-hinderer`
 - `contact-form-schmalzried-heizung`
 - `contact-form-ebnisee`
 - `contact-form-albverein-steinenberg`
+- `contact-form-webdesign-ehmann` (eigene Seite, kein Kunde - `TO_EMAIL` darf hier auf ehmann.hannes07@gmail.com bleiben)
 
 Nimmt POST-Formulardaten entgegen (egal welche Feldnamen - jede Website hat ein
 anderes Formular) und verschickt sie per [Resend](https://resend.com) als E-Mail.
@@ -65,4 +66,4 @@ cd <site>/
 npx wrangler deploy
 ```
 
-Muss für jeden der vier Site-Ordner einzeln laufen.
+Muss für jeden der fünf Site-Ordner einzeln laufen.
