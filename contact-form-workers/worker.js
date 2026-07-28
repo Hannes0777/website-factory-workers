@@ -26,7 +26,7 @@ const LABELS = {
   message: 'Nachricht', nachricht: 'Nachricht', notes: 'Anmerkungen',
   date: 'Datum', persons: 'Personen', event: 'Anlass', food: 'Speisen',
   boat: 'Boot', subject: 'Betreff', address: 'Adresse', type: 'Art des Anliegens',
-  package: 'Gewünschtes Paket',
+  cms: 'CMS-Interesse',
 };
 
 function humanLabel(key) {
