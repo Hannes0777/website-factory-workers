@@ -27,6 +27,8 @@ const LABELS = {
   date: 'Datum', persons: 'Personen', event: 'Anlass', food: 'Speisen',
   boat: 'Boot', subject: 'Betreff', address: 'Adresse', type: 'Art des Anliegens',
   cms: 'CMS-Interesse',
+  zimmer: 'Zimmer', anreise: 'Anreise', abreise: 'Abreise', naechte: 'Nächte',
+  gaeste: 'Gäste', fruehstueck: 'Frühstück', voraussichtlicher_preis: 'Voraussichtlicher Preis',
 };
 
 function humanLabel(key) {
