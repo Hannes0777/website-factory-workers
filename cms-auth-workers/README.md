@@ -76,3 +76,17 @@ npx wrangler deploy
 ```
 
 Muss für jede der drei Site-Ordner einzeln laufen.
+
+## Zweiter Zugang / Gast (optional pro Site)
+
+Zusätzlich zum Hauptzugang kann jeder Worker einen zweiten Login mit gleichen Rechten haben
+(`AUTH_EMAIL_2` + `AUTH_PASSWORD_HASH_2`). Ohne diese Secrets ändert sich nichts.
+
+```bash
+node generate-credentials.js            # Passwort + Hash erzeugen
+cd <site>/
+printf '%s' "gast@example.de" | npx wrangler secret put AUTH_EMAIL_2
+printf '%s' "pbkdf2$...$...$..." | npx wrangler secret put AUTH_PASSWORD_HASH_2
+```
+
+Aktiv bei: bauernhof-heidengraben (gast@hofladen-grabenstetten.de, seit 2026-10-15).

@@ -155,8 +155,15 @@ export default {
         });
       }
 
-      const emailOk = email === (env.AUTH_EMAIL || '').trim().toLowerCase();
-      const passwordOk = emailOk && env.AUTH_PASSWORD_HASH ? await verifyPassword(password, env.AUTH_PASSWORD_HASH) : false;
+      // Hauptzugang (AUTH_EMAIL) plus optionaler zweiter Zugang/Gast (AUTH_EMAIL_2),
+      // beide mit eigenem Passwort-Hash und gleichen Rechten.
+      const accounts = [
+        { email: env.AUTH_EMAIL, hash: env.AUTH_PASSWORD_HASH },
+        { email: env.AUTH_EMAIL_2, hash: env.AUTH_PASSWORD_HASH_2 },
+      ];
+      const account = accounts.find((a) => a.email && a.hash && email === a.email.trim().toLowerCase());
+      const emailOk = !!account;
+      const passwordOk = account ? await verifyPassword(password, account.hash) : false;
 
       if (!emailOk || !passwordOk) {
         return loginPage({ siteName, csrfToken: freshCsrf, error: 'E-Mail oder Passwort ist falsch.' });
