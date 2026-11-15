@@ -1,0 +1,14 @@
+name = "cms-auth-baeckerei-chris"
+main = "../worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_NAME = "Bäcker Chris"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1006"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
