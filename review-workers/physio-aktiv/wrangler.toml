@@ -6,7 +6,7 @@ compatibility_date = "2026-01-01"
 # Place-ID von "Pre-Aktiv Jochen Pflaumer", Arnoldstr. 5, Schorndorf (öffentlich, kein Geheimnis). Beginnt mit ChIJ...
 PLACE_ID = "ChIJC6yQpXW6mUcRvjaLvq6xSNY"
 # Seiten, die den Worker aufrufen dürfen (kommagetrennt)
-ALLOWED_ORIGINS = "https://hannes0777.github.io"
+ALLOWED_ORIGINS = "https://hannes0777.github.io,http://127.0.0.1:5500,http://localhost:5500"
 CACHE_SECONDS = "3600"
 
 [[ratelimits]]
