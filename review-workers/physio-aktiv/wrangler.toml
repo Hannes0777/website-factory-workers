@@ -1,0 +1,21 @@
+name = "reviews-physio-aktiv"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Place-ID von "Pre-Aktiv Jochen Pflaumer", Arnoldstr. 5, Schorndorf (öffentlich, kein Geheimnis). Beginnt mit ChIJ...
+PLACE_ID = "ChIJC6yQpXW6mUcRvjaLvq6xSNY"
+# Seiten, die den Worker aufrufen dürfen (kommagetrennt)
+ALLOWED_ORIGINS = "https://hannes0777.github.io"
+CACHE_SECONDS = "3600"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "4001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# Secret (NICHT hier eintragen, nur per Befehl setzen):
+#   npx wrangler secret put GOOGLE_API_KEY
