@@ -1,6 +1,6 @@
 // Liefert Sternedurchschnitt und Anzahl der Google-Bewertungen für Physio-Aktiv.
 // Ruft die Places API (New) serverseitig auf, der API-Schlüssel bleibt im Worker (Secret GOOGLE_API_KEY).
-// Antwort: { rating, count, source, fetchedAt }. Es werden bewusst nur diese zwei Werte abgefragt, keine Rezensionstexte.
+// Antwort: { rating, count, reviews[], source, fetchedAt }. reviews: bis zu 5 Google-Bewertungen, unverändert.
 
 const json = (obj, status, headers) =>
   new Response(JSON.stringify(obj), {
@@ -36,14 +36,14 @@ export default {
     // Nur kurz zwischenspeichern (Googles Bedingungen schränken längeres Speichern ein).
     const ttl = Number(env.CACHE_SECONDS || 300);
     const cache = caches.default;
-    const cacheKey = new Request(`https://reviews.cache.invalid/${env.PLACE_ID}`);
+    const cacheKey = new Request(`https://reviews.cache.invalid/v2/${env.PLACE_ID}`);
     const hit = await cache.match(cacheKey);
     if (hit) return json(await hit.json(), 200, { ...cors, 'Cache-Control': `public, max-age=${ttl}` });
 
     const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(env.PLACE_ID)}?languageCode=de`;
     const r = await fetch(url, {
       // trim + Anführungszeichen entfernen: schützt vor versehentlich mitgespeicherten Zeichen im Secret
-      headers: { 'X-Goog-Api-Key': String(env.GOOGLE_API_KEY).trim().replace(/^["']+|["']+$/g, ''), 'X-Goog-FieldMask': 'rating,userRatingCount' },
+      headers: { 'X-Goog-Api-Key': String(env.GOOGLE_API_KEY).trim().replace(/^["']+|["']+$/g, ''), 'X-Goog-FieldMask': 'rating,userRatingCount,reviews' },
     });
     if (!r.ok) {
       let detail = '';
@@ -58,6 +58,16 @@ export default {
     const out = {
       rating: typeof d.rating === 'number' ? d.rating : null,
       count: typeof d.userRatingCount === 'number' ? d.userRatingCount : null,
+      reviews: (Array.isArray(d.reviews) ? d.reviews : [])
+        .map((v) => ({
+          author: (v.authorAttribution && v.authorAttribution.displayName) || '',
+          url: (v.authorAttribution && v.authorAttribution.uri) || '',
+          rating: typeof v.rating === 'number' ? v.rating : null,
+          // Originaltext (nicht übersetzt, nicht verändert), Google verlangt unveränderte Wiedergabe
+          text: ((v.originalText && v.originalText.text) || (v.text && v.text.text) || '').trim(),
+          when: v.relativePublishTimeDescription || '',
+        }))
+        .filter((v) => v.text),
       source: 'google',
       fetchedAt: new Date().toISOString(),
     };
