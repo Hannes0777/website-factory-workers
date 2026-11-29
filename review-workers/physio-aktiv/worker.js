@@ -44,7 +44,14 @@ export default {
     const r = await fetch(url, {
       headers: { 'X-Goog-Api-Key': env.GOOGLE_API_KEY, 'X-Goog-FieldMask': 'rating,userRatingCount' },
     });
-    if (!r.ok) return json({ error: 'upstream', status: r.status }, 502, cors);
+    if (!r.ok) {
+      let detail = '';
+      try {
+        const e = await r.json();
+        detail = String((e.error && (e.error.message || e.error.status)) || '').slice(0, 200);
+      } catch (_) {}
+      return json({ error: 'upstream', status: r.status, detail }, 502, cors);
+    }
 
     const d = await r.json();
     const out = {
