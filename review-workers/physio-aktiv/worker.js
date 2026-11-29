@@ -42,7 +42,8 @@ export default {
 
     const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(env.PLACE_ID)}?languageCode=de`;
     const r = await fetch(url, {
-      headers: { 'X-Goog-Api-Key': env.GOOGLE_API_KEY, 'X-Goog-FieldMask': 'rating,userRatingCount' },
+      // trim + Anführungszeichen entfernen: schützt vor versehentlich mitgespeicherten Zeichen im Secret
+      headers: { 'X-Goog-Api-Key': String(env.GOOGLE_API_KEY).trim().replace(/^["']+|["']+$/g, ''), 'X-Goog-FieldMask': 'rating,userRatingCount' },
     });
     if (!r.ok) {
       let detail = '';
